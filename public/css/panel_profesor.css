@@ -1,0 +1,213 @@
+/* --- RESET Y BASES --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f9; /* Fondo gris muy suave */
+    color: #333;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 3px solid #007bff;
+    padding-bottom: 10px;
+}
+
+/* --- MENSAJES (Éxito / Error) --- */
+.mensajes {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 20px;
+}
+
+.mensajes p strong {
+    display: block;
+    padding: 15px;
+    text-align: center;
+    background-color: #fff;
+    border-left: 5px solid #007bff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 4px;
+}
+
+/* --- BUSCADOR (Diseño Vertical) --- */
+form[action="panel_profesor.php"] {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+    width: 100%;
+    max-width: 400px;
+    
+    display: flex;
+    flex-direction: column; /* Apila los elementos verticalmente */
+    gap: 10px;
+}
+
+form[action="panel_profesor.php"] label {
+    font-weight: bold;
+    color: #555;
+}
+
+form[action="panel_profesor.php"] input[type="text"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+/* Contenedor de botones del buscador (para que salgan juntos) */
+form[action="panel_profesor.php"] div {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+/* Botones del buscador */
+form[action="panel_profesor.php"] input[type="submit"],
+form[action="panel_profesor.php"] button {
+    flex: 1; /* Ocupan el 50% cada uno */
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+form[action="panel_profesor.php"] input[type="submit"] { background-color: #34495e; }
+form[action="panel_profesor.php"] button { background-color: #95a5a6; }
+
+
+/* --- TABLA --- */
+table {
+    width: 100%;
+    max-width: 1100px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+thead {
+    background-color: #007bff;
+    color: white;
+}
+
+th {
+    padding: 15px;
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+}
+
+td {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    vertical-align: top;
+}
+
+/* Columna de Alumno */
+td:first-child {
+    font-weight: bold;
+    color: #2c3e50;
+    font-size: 1.1rem;
+    width: 25%;
+}
+
+/* Columna de Historial */
+td span {
+    display: block; /* Cada nota en una línea nueva */
+    margin-bottom: 4px;
+    background-color: #f8f9fa;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border-left: 3px solid #28a745;
+    font-size: 0.9rem;
+}
+
+/* --- FORMULARIOS VERTICALES EN LA TABLA --- */
+td form {
+    background-color: #fafafa;
+    padding: 15px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    
+    /* ESTO HACE LA MAGIA VERTICAL: */
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+}
+
+td label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #666;
+    margin-bottom: -4px; /* Pegar un poco el label al input */
+}
+
+td input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%; /* Ocupa todo el ancho */
+}
+
+td input[type="submit"] {
+    margin-top: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    width: 100%; /* Botón ancho total */
+}
+
+/* Colores de botones de acción */
+form[action="guardar_nota.php"] input[type="submit"] {
+    background-color: #28a745; /* Verde */
+}
+form[action="guardar_nota.php"] input[type="submit"]:hover {
+    background-color: #218838;
+}
+
+form[action="borrar_nota.php"] input[type="submit"] {
+    background-color: #dc3545; /* Rojo */
+}
+form[action="borrar_nota.php"] input[type="submit"]:hover {
+    background-color: #c82333;
+}
+
+/* --- ENLACE CERRAR SESIÓN --- */
+a[href="cerrar_sesion.php"] {
+    display: inline-block;
+    margin-top: 40px;
+    color: #777;
+    text-decoration: none;
+    border-bottom: 1px solid #777;
+    padding-bottom: 2px;
+    transition: color 0.3s;
+}
+
+a[href="cerrar_sesion.php"]:hover {
+    color: #000;
+    border-color: #000;
+}
