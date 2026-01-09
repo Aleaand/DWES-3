@@ -12,7 +12,7 @@ class DashboardController extends Controller
 
         if ($role === 'profesor') {
             //views/profesor/panel.blade.php
-            return view('profesor.panel');
+            return redirect()->route('profesor.panel');
         }
 
         if ($role === 'estudiante') {

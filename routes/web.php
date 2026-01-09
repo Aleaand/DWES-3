@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\ProfesorController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Fortify\Features;
 use Livewire\Volt\Volt;
@@ -34,4 +34,16 @@ Route::middleware(['auth'])->group(function () {
             ),
         )
         ->name('two-factor.show');
+});
+
+Route::middleware(['auth', 'verified'])->group(function () {
+
+    Route::get('/panel-profesor', [ProfesorController::class, 'index'])
+        ->name('profesor.panel');
+
+    Route::post('/notas', [ProfesorController::class, 'storeNota'])
+        ->name('notas.store');
+
+    Route::delete('/notas', [ProfesorController::class, 'destroyNota'])
+        ->name('notas.destroy');
 });
